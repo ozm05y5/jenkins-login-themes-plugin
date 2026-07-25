@@ -1,0 +1,437 @@
+/*
+ * Jenkins Login Themes
+ * Theme: Dracula
+ *
+ * Official Dracula palette:
+ *
+ * Background  #282a36
+ * Current     #44475a
+ * Foreground  #f8f8f2
+ * Comment     #6272a4
+ * Cyan        #8be9fd
+ * Green       #50fa7b
+ * Orange      #ffb86c
+ * Pink        #ff79c6
+ * Purple      #bd93f9
+ * Red         #ff5555
+ * Yellow      #f1fa8c
+ */
+
+
+/* =========================================================
+   THEME TOKENS
+   ========================================================= */
+
+:root {
+    --dr-bg: #282a36;
+    --dr-bg-dark: #21222c;
+    --dr-current: #44475a;
+
+    --dr-text: #f8f8f2;
+    --dr-comment: #6272a4;
+
+    --dr-cyan: #8be9fd;
+    --dr-green: #50fa7b;
+    --dr-orange: #ffb86c;
+    --dr-pink: #ff79c6;
+    --dr-purple: #bd93f9;
+    --dr-red: #ff5555;
+    --dr-yellow: #f1fa8c;
+}
+
+
+/* =========================================================
+   GLOBAL / LOGIN AREA
+   ========================================================= */
+
+html,
+body {
+    background: var(--dr-bg-dark) !important;
+    color: var(--dr-text) !important;
+}
+
+body {
+    font-family:
+            Inter,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            sans-serif !important;
+}
+
+
+/* =========================================================
+   LOGIN CONTENT
+   ========================================================= */
+
+.app-sign-in-register__content,
+.app-sign-in-register__form {
+    background: var(--dr-bg-dark) !important;
+    color: var(--dr-text) !important;
+}
+
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.app-sign-in-register h1,
+.app-sign-in-register h2 {
+    color: var(--dr-text) !important;
+
+    font-family:
+            Inter,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            sans-serif !important;
+
+    font-weight: 700 !important;
+    letter-spacing: -0.8px !important;
+}
+
+.app-sign-in-register h1 {
+    font-size: 30px !important;
+}
+
+
+/* =========================================================
+   LABELS
+   ========================================================= */
+
+.app-sign-in-register label {
+    color: var(--dr-text) !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.app-sign-in-register input[type="text"],
+.app-sign-in-register input[type="password"] {
+    box-sizing: border-box !important;
+
+    min-height: 52px !important;
+
+    background:
+            var(--dr-bg) !important;
+
+    color:
+            var(--dr-text) !important;
+
+    border:
+            1px solid var(--dr-current) !important;
+
+    border-radius:
+            8px !important;
+
+    outline:
+            none !important;
+
+    box-shadow:
+            inset 0 1px 4px rgba(0, 0, 0, .30) !important;
+
+    transition:
+            border-color .15s ease,
+            box-shadow .15s ease,
+            background .15s ease !important;
+}
+
+
+/* =========================================================
+   INPUT HOVER
+   ========================================================= */
+
+.app-sign-in-register input[type="text"]:hover,
+.app-sign-in-register input[type="password"]:hover {
+    border-color:
+            var(--dr-comment) !important;
+}
+
+
+/* =========================================================
+   INPUT FOCUS
+   ========================================================= */
+
+.app-sign-in-register input[type="text"]:focus,
+.app-sign-in-register input[type="password"]:focus {
+    background:
+            var(--dr-bg) !important;
+
+    border-color:
+            var(--dr-purple) !important;
+
+    box-shadow:
+            0 0 0 3px rgba(189, 147, 249, .15),
+            0 0 20px rgba(189, 147, 249, .10) !important;
+}
+
+
+/* =========================================================
+   PLACEHOLDERS
+   ========================================================= */
+
+.app-sign-in-register input::placeholder {
+    color:
+            var(--dr-comment) !important;
+}
+
+
+/* =========================================================
+   CHROME AUTOFILL
+   ========================================================= */
+
+.app-sign-in-register input:-webkit-autofill,
+.app-sign-in-register input:-webkit-autofill:hover,
+.app-sign-in-register input:-webkit-autofill:focus {
+    -webkit-text-fill-color:
+            var(--dr-text) !important;
+
+    -webkit-box-shadow:
+            0 0 0 1000px var(--dr-bg) inset !important;
+}
+
+
+/* =========================================================
+   CHECKBOX
+   ========================================================= */
+
+.app-sign-in-register input[type="checkbox"] {
+    accent-color:
+            var(--dr-purple);
+}
+
+
+/* =========================================================
+   SIGN IN BUTTON
+   ========================================================= */
+
+.app-sign-in-register button[type="submit"],
+.app-sign-in-register input[type="submit"],
+.app-sign-in-register .jenkins-button {
+    min-height:
+            52px !important;
+
+    border:
+            none !important;
+
+    border-radius:
+            8px !important;
+
+    background:
+            linear-gradient(
+                    100deg,
+                    var(--dr-purple),
+                    #9d79d6
+            ) !important;
+
+    color:
+            var(--dr-bg-dark) !important;
+
+    font-weight:
+            700 !important;
+
+    box-shadow:
+            0 10px 28px rgba(189, 147, 249, .18) !important;
+
+    transition:
+            transform .15s ease,
+            filter .15s ease,
+            box-shadow .15s ease !important;
+}
+
+
+/* =========================================================
+   BUTTON HOVER
+   ========================================================= */
+
+.app-sign-in-register button[type="submit"]:hover,
+.app-sign-in-register input[type="submit"]:hover,
+.app-sign-in-register .jenkins-button:hover {
+    transform:
+            translateY(-1px);
+
+    background:
+            linear-gradient(
+                    100deg,
+                    var(--dr-pink),
+                    var(--dr-purple)
+            ) !important;
+
+    filter:
+            brightness(1.05);
+
+    box-shadow:
+            0 13px 38px rgba(255, 121, 198, .25) !important;
+}
+
+
+/* =========================================================
+   BUTTON ACTIVE
+   ========================================================= */
+
+.app-sign-in-register button[type="submit"]:active,
+.app-sign-in-register input[type="submit"]:active,
+.app-sign-in-register .jenkins-button:active {
+    transform:
+            translateY(0);
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+.app-sign-in-register a {
+    color:
+            var(--dr-cyan) !important;
+}
+
+.app-sign-in-register a:hover {
+    color:
+            var(--dr-purple) !important;
+}
+
+
+/* =========================================================
+   ERRORS
+   ========================================================= */
+
+.app-sign-in-register .error,
+.app-sign-in-register .jenkins-error {
+    color:
+            var(--dr-red) !important;
+}
+
+
+/* =========================================================
+   FOCUS ACCESSIBILITY
+   ========================================================= */
+
+.app-sign-in-register :focus-visible {
+    outline:
+            2px solid var(--dr-cyan);
+
+    outline-offset:
+            2px;
+}
+
+
+/* =========================================================
+   BRANDING PANEL
+
+   IMPORTANT:
+   Jenkins adds its own colourful/rainbow layers here.
+   These rules intentionally remove those layers.
+   ========================================================= */
+
+.app-sign-in-register__branding {
+    background:
+            radial-gradient(
+                    circle at 50% 45%,
+                    rgba(189, 147, 249, .22) 0%,
+                    rgba(189, 147, 249, .10) 22%,
+                    transparent 48%
+            ),
+            linear-gradient(
+                    145deg,
+                    #343746 0%,
+                    #282a36 48%,
+                    #21222c 100%
+            ) !important;
+
+    background-color:
+            var(--dr-bg) !important;
+}
+
+
+/* =========================================================
+   REMOVE JENKINS STARBURST
+   ========================================================= */
+
+.app-sign-in-register__branding__starburst {
+    display:
+            none !important;
+}
+
+
+/* =========================================================
+   REMOVE JENKINS RAINBOW LAYER
+
+   This selector is important.
+   It came from our previously working implementation.
+   ========================================================= */
+
+.app-sign-in-register
+.app-sign-in-register__branding
+> div:not(.app-sign-in-register__branding__starburst) {
+    background:
+            transparent !important;
+
+    background-image:
+            none !important;
+}
+
+
+/* =========================================================
+   REMOVE JENKINS DECORATIVE PSEUDO BACKGROUNDS
+   ========================================================= */
+
+.app-sign-in-register__branding::before,
+.app-sign-in-register__branding::after {
+    background:
+            none !important;
+
+    background-image:
+            none !important;
+}
+
+
+/* =========================================================
+   JENKINS LOGO
+   ========================================================= */
+
+.app-sign-in-register__branding img {
+    max-width:
+            260px;
+
+    opacity:
+            .96;
+
+    filter:
+            drop-shadow(
+                    0 12px 30px rgba(0, 0, 0, .30)
+            );
+}
+
+/* =========================================================
+   DRACULA BRANDING LOGO
+   ========================================================= */
+
+/* Hide Jenkins default mascot */
+.app-sign-in-register__branding img {
+    content: url("../themes/dracula/dracula-logo.svg") !important;
+
+    /* Larger Dracula mascot */
+    width: 1200px !important;
+    max-width: 95% !important;
+    height: auto !important;
+
+    object-fit: contain;
+}
+
+/* =========================================================
+   SMALL SCREEN
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .app-sign-in-register__branding img {
+        max-width:
+                180px;
+    }
+}

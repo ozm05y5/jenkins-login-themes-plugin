@@ -1,0 +1,94 @@
+/*
+ * Jenkins Login Themes
+ * Horizontal Layout
+ *
+ * Logo / branding on the left.
+ * Login form on the right.
+ */
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.app-sign-in-register {
+    display: flex !important;
+    flex-direction: row !important;
+
+    width: 100% !important;
+    min-height: 100vh !important;
+}
+
+
+/* =========================================================
+   BRANDING
+   ========================================================= */
+
+.app-sign-in-register__branding {
+    flex: 1 1 50% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-height: 100vh !important;
+}
+
+
+/* Large mascot for horizontal layout */
+
+.app-sign-in-register__branding img {
+    width: 1200px !important;
+    max-width: 95% !important;
+    height: auto !important;
+
+    object-fit: contain !important;
+}
+
+
+/* =========================================================
+   LOGIN CONTENT
+   ========================================================= */
+
+.app-sign-in-register__content {
+    flex: 1 1 50% !important;
+
+    min-height: 100vh !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .app-sign-in-register {
+        flex-direction: column !important;
+    }
+
+    .app-sign-in-register__branding {
+        min-height: auto !important;
+        padding: 32px 20px !important;
+    }
+
+    .app-sign-in-register__branding img {
+        width: 220px !important;
+        max-width: 80% !important;
+    }
+
+    .app-sign-in-register__content {
+        min-height: auto !important;
+        width: 100% !important;
+
+        padding: 32px 20px !important;
+    }
+}

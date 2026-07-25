@@ -1,0 +1,50 @@
+<?jelly escape-by-default='false'?>
+
+<j:jelly xmlns:j="jelly:core"
+         xmlns:st="jelly:stapler">
+
+    <!-- ==================================================
+         Jenkins default login resources
+         ================================================== -->
+
+    <st:include
+            class="jenkins.model.DefaultSimplePageDecorator"
+            page="simple-head.jelly"/>
+
+
+    <!-- ==================================================
+         Theme
+         ================================================== -->
+
+    <j:if test="${it.draculaTheme}">
+        <link rel="stylesheet"
+              type="text/css"
+              href="${rootURL}/plugin/login-themes/themes/dracula/dracula.css"/>
+    </j:if>
+
+
+    <!-- ==================================================
+         Layout
+         ================================================== -->
+
+    <j:if test="${it.draculaTheme}">
+
+        <j:choose>
+
+            <j:when test="${it.verticalLayout}">
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/layouts/vertical.css"/>
+            </j:when>
+
+            <j:otherwise>
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/layouts/horizontal.css"/>
+            </j:otherwise>
+
+        </j:choose>
+
+    </j:if>
+
+</j:jelly>

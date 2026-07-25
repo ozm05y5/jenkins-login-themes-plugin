@@ -1,0 +1,5 @@
+<?jelly escape-by-default='true'?>
+
+<div>
+    Plug-and-play login themes designed to complement popular Jenkins UI themes.
+</div>

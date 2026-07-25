@@ -1,0 +1,20 @@
+<?jelly escape-by-default='true'?>
+
+<j:jelly xmlns:j="jelly:core"
+         xmlns:f="/lib/form">
+
+    <f:section title="${descriptor.displayName}">
+
+        <!-- Theme selection -->
+        <f:entry title="Theme" field="theme">
+            <f:select/>
+        </f:entry>
+
+        <!-- Layout selection -->
+        <f:entry title="Layout" field="layout">
+            <f:select/>
+        </f:entry>
+
+    </f:section>
+
+</j:jelly>

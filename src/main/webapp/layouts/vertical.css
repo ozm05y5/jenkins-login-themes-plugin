@@ -1,0 +1,436 @@
+/*
+ * Jenkins Login Themes
+ * Dracula - Vertical Layout
+ *
+ * Tight vertical composition
+ */
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+html,
+body {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+
+    background: #191a24 !important;
+}
+
+body {
+    overflow-x: hidden !important;
+}
+
+
+/* =========================================================
+   MAIN LOGIN WRAPPER
+   ========================================================= */
+
+.app-sign-in-register {
+    position: relative !important;
+
+    width: 100% !important;
+    min-height: 100vh !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    justify-content: center !important;
+    align-items: center !important;
+
+    padding: 24px !important;
+
+    box-sizing: border-box !important;
+
+    background:
+            radial-gradient(
+                    circle at 50% 43%,
+                    rgba(189, 147, 249, 0.11) 0%,
+                    rgba(189, 147, 249, 0.04) 30%,
+                    rgba(25, 26, 36, 0) 58%
+            ),
+            #191a24 !important;
+}
+
+
+/* =========================================================
+   REMOVE JENKINS DEFAULT BRANDING PANEL
+   ========================================================= */
+
+.app-sign-in-register__branding,
+.app-sign-in-register__branding__starburst {
+    display: none !important;
+}
+
+
+/* =========================================================
+   CONTENT COLUMN
+   ========================================================= */
+
+.app-sign-in-register__content {
+    position: static !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    max-width: 510px !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+
+    flex: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+
+    background: transparent !important;
+    color: #f8f8f2 !important;
+}
+
+
+/* =========================================================
+   DRACULA WAITER
+   ========================================================= */
+
+/* =========================================================
+   DRACULA WAITER
+   Bigger logo WITHOUT creating huge vertical gap
+   ========================================================= */
+
+.app-sign-in-register__content::before {
+    content: "";
+
+    display: block !important;
+
+    /* Layout space occupied by logo */
+    width: 100% !important;
+    height: 220px !important;
+
+    flex: 0 0 220px !important;
+
+    /* Keep title close */
+    margin: 0 auto -40px auto !important;
+
+    background-image:
+            url("../themes/dracula/dracula-logo.svg") !important;
+
+    background-repeat: no-repeat !important;
+    background-position: center bottom !important;
+
+    /* Actual visible logo size */
+    background-size: 300px auto !important;
+
+    filter:
+            drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35))
+            drop-shadow(0 0 20px rgba(189, 147, 249, 0.12));
+}
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.app-sign-in-register__content h1 {
+    position: relative !important;
+
+    margin: 0 0 24px 0 !important;
+    padding: 0 0 8px 0 !important;
+
+    text-align: center !important;
+
+    color: #f8f8f2 !important;
+
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+    font-weight: 700 !important;
+
+    letter-spacing: 0.3px !important;
+}
+
+
+/* =========================================================
+   DECORATIVE SEPARATOR
+   ========================================================= */
+
+.app-sign-in-register__content h1::after {
+    content: "◆";
+
+    position: absolute !important;
+
+    left: 50% !important;
+
+    /* Separator sits close below title */
+    bottom: -8px !important;
+
+    transform: translateX(-50%) !important;
+
+    width: 100% !important;
+
+    color: #bd93f9 !important;
+
+    font-size: 11px !important;
+    line-height: 14px !important;
+
+    text-align: center !important;
+
+    background:
+            linear-gradient(
+                    to right,
+                    transparent 0%,
+                    rgba(189, 147, 249, 0.10) 20%,
+                    rgba(189, 147, 249, 0.32) 42%,
+                    transparent 42%,
+                    transparent 58%,
+                    rgba(189, 147, 249, 0.32) 58%,
+                    rgba(189, 147, 249, 0.10) 80%,
+                    transparent 100%
+            )
+            center / 100% 1px no-repeat !important;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.app-sign-in-register__content form {
+    width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   LABELS
+   ========================================================= */
+
+.app-sign-in-register__content label {
+    display: block !important;
+
+    /*
+     * EXACT:
+     * label -> input = 2px
+     */
+    margin-bottom: 2px !important;
+
+    color: #f8f8f2 !important;
+
+    font-size: 16px !important;
+    font-weight: 500 !important;
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.app-sign-in-register__content input[type="text"],
+.app-sign-in-register__content input[type="password"] {
+    width: 100% !important;
+    height: 58px !important;
+
+    /*
+     * Field -> next label
+     */
+    margin-bottom: 18px !important;
+
+    padding: 0 18px !important;
+
+    box-sizing: border-box !important;
+
+    background:
+            rgba(40, 42, 54, 0.72) !important;
+
+    color: #f8f8f2 !important;
+
+    border:
+            1px solid rgba(189, 147, 249, 0.28) !important;
+
+    border-radius: 8px !important;
+
+    font-size: 16px !important;
+
+    outline: none !important;
+
+    transition:
+            border-color 150ms ease,
+            box-shadow 150ms ease,
+            background 150ms ease !important;
+}
+
+
+.app-sign-in-register__content input[type="text"]:hover,
+.app-sign-in-register__content input[type="password"]:hover {
+    border-color:
+            rgba(189, 147, 249, 0.50) !important;
+}
+
+
+.app-sign-in-register__content input[type="text"]:focus,
+.app-sign-in-register__content input[type="password"]:focus {
+    background:
+            rgba(40, 42, 54, 0.95) !important;
+
+    border-color: #bd93f9 !important;
+
+    box-shadow:
+            0 0 0 1px rgba(189, 147, 249, 0.35),
+            0 0 22px rgba(189, 147, 249, 0.10) !important;
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+   ========================================================= */
+
+.app-sign-in-register__content input::placeholder {
+    color: #8f90a0 !important;
+    opacity: 1 !important;
+}
+
+
+/* =========================================================
+   SIGN IN BUTTON
+   ========================================================= */
+
+.app-sign-in-register__content .jenkins-button--primary,
+.app-sign-in-register__content button[type="submit"],
+.app-sign-in-register__content input[type="submit"] {
+    width: 100% !important;
+    height: 58px !important;
+
+    /*
+     * Password input already provides 18px bottom spacing.
+     */
+    margin-top: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #bd93f9 !important;
+    border-radius: 8px !important;
+
+    background:
+            linear-gradient(
+                    110deg,
+                    #8b2bd1 0%,
+                    #a83ee3 48%,
+                    #7b28c5 100%
+            ) !important;
+
+    color: #ffffff !important;
+
+    font-size: 17px !important;
+    font-weight: 600 !important;
+
+    cursor: pointer !important;
+
+    box-shadow:
+            0 8px 25px rgba(139, 43, 209, 0.20),
+            0 0 22px rgba(189, 147, 249, 0.10) !important;
+
+    transition:
+            transform 120ms ease,
+            box-shadow 150ms ease,
+            filter 150ms ease !important;
+}
+
+
+.app-sign-in-register__content .jenkins-button--primary:hover,
+.app-sign-in-register__content button[type="submit"]:hover,
+.app-sign-in-register__content input[type="submit"]:hover {
+    filter: brightness(1.10) !important;
+
+    box-shadow:
+            0 10px 32px rgba(139, 43, 209, 0.30),
+            0 0 30px rgba(189, 147, 249, 0.16) !important;
+}
+
+
+.app-sign-in-register__content .jenkins-button--primary:active,
+.app-sign-in-register__content button[type="submit"]:active,
+.app-sign-in-register__content input[type="submit"]:active {
+    transform: translateY(1px) !important;
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+.app-sign-in-register__content a {
+    color: #bd93f9 !important;
+    text-decoration: none !important;
+}
+
+.app-sign-in-register__content a:hover {
+    color: #ff79c6 !important;
+}
+
+
+/* =========================================================
+   ERROR MESSAGE
+   ========================================================= */
+
+.app-sign-in-register__content .error,
+.app-sign-in-register__content .jenkins-error {
+    color: #ff5555 !important;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .app-sign-in-register {
+        justify-content: center !important;
+
+        padding: 20px !important;
+    }
+
+
+    .app-sign-in-register__content {
+        max-width: 420px !important;
+    }
+
+
+    .app-sign-in-register__content::before {
+        width: 170px !important;
+        height: 170px !important;
+
+        margin-bottom: 6px !important;
+    }
+
+
+    .app-sign-in-register__content h1 {
+        font-size: 30px !important;
+
+        margin-bottom: 22px !important;
+        padding-bottom: 8px !important;
+    }
+
+
+    .app-sign-in-register__content input[type="text"],
+    .app-sign-in-register__content input[type="password"],
+    .app-sign-in-register__content .jenkins-button--primary,
+    .app-sign-in-register__content button[type="submit"],
+    .app-sign-in-register__content input[type="submit"] {
+        height: 54px !important;
+    }
+
+
+    .app-sign-in-register__content input[type="text"],
+    .app-sign-in-register__content input[type="password"] {
+        margin-bottom: 16px !important;
+    }
+}
