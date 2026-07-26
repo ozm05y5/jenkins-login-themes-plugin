@@ -3,7 +3,157 @@
  * Dracula - Vertical Layout
  *
  * Compact centered Dracula login.
+ *
+ * =========================================================
+ * QUICK CUSTOMISATION
+ * =========================================================
+ *
+ * Most visual adjustments should be made here.
  */
+
+:root {
+
+    /* -----------------------------------------------------
+       PAGE
+       ----------------------------------------------------- */
+
+    /* Main page background */
+    --dracula-page-bg: #171824;
+
+    /* Purple ambient glow behind login */
+    --dracula-page-glow: rgba(189, 147, 249, 0.10);
+
+
+    /* -----------------------------------------------------
+       LAYOUT
+       ----------------------------------------------------- */
+
+    /* Maximum width of logo/title area */
+    --dracula-content-width: 305px;
+
+    /* Width shared by labels, inputs and button */
+    --dracula-control-width: 400px;
+
+    /* Outer page padding */
+    --dracula-page-padding-y: 24px;
+    --dracula-page-padding-x: 20px;
+
+
+    /* -----------------------------------------------------
+       LOGO
+       ----------------------------------------------------- */
+
+    /* Layout space reserved for logo */
+    --dracula-logo-box-height: 250px;
+
+    /* Actual SVG visual size */
+    --dracula-logo-size: 300px;
+
+    /*
+     * Positive = move logo DOWN
+     * Negative = move logo UP
+     */
+    --dracula-logo-offset-y: 60px;
+
+    /* Space after logo box */
+    --dracula-logo-bottom-gap: 6px;
+
+
+    /* -----------------------------------------------------
+       TITLE
+       ----------------------------------------------------- */
+
+    --dracula-title-size: 26px;
+
+    /*
+     * Space between title/separator area
+     * and first form label.
+     */
+    --dracula-title-form-gap: 28px;
+
+    /*
+     * Space between title text and separator.
+     */
+    --dracula-title-separator-gap: 18px;
+
+
+    /* -----------------------------------------------------
+       LABELS
+       ----------------------------------------------------- */
+
+    --dracula-label-size: 12px;
+
+    /* Label -> input distance */
+    --dracula-label-input-gap: 7px;
+
+
+    /* -----------------------------------------------------
+       INPUTS
+       ----------------------------------------------------- */
+
+    --dracula-input-height: 41px;
+
+    /* Input -> next field distance */
+    --dracula-field-gap: 19px;
+
+    --dracula-input-radius: 6px;
+
+    --dracula-input-bg: rgba(34, 35, 52, 0.88);
+
+    --dracula-input-border:
+            rgba(189, 147, 249, 0.25);
+
+    --dracula-input-border-hover:
+            rgba(189, 147, 249, 0.48);
+
+    --dracula-input-border-focus:
+            #bd93f9;
+
+    --dracula-input-text:
+            #f8f8f2;
+
+    --dracula-placeholder:
+            #9693a8;
+
+    /* Icon size and position */
+    --dracula-icon-size: 17px;
+    --dracula-icon-left: 14px;
+
+    /*
+     * Space reserved inside input for icon.
+     */
+    --dracula-input-padding-left: 42px;
+
+
+    /* -----------------------------------------------------
+       BUTTON
+       ----------------------------------------------------- */
+
+    --dracula-button-height: 43px;
+    --dracula-button-radius: 7px;
+
+    --dracula-button-bg: #8b2bd1;
+    --dracula-button-hover: #9638d8;
+    --dracula-button-active: #7823b8;
+
+    --dracula-button-text: #ffffff;
+
+    --dracula-button-border:
+            rgba(189, 147, 249, 0.48);
+
+    --dracula-button-border-hover:
+            rgba(189, 147, 249, 0.70);
+
+
+    /* -----------------------------------------------------
+       DRACULA COLOURS
+       ----------------------------------------------------- */
+
+    --dracula-foreground: #f8f8f2;
+    --dracula-purple: #bd93f9;
+    --dracula-pink: #ff79c6;
+    --dracula-red: #ff5555;
+}
 
 
 /* =========================================================
@@ -19,7 +169,7 @@ body {
     margin: 0 !important;
     padding: 0 !important;
 
-    background: #171824 !important;
+    background: var(--dracula-page-bg) !important;
 }
 
 body {
@@ -37,26 +187,29 @@ body {
 
     display: flex !important;
     flex-direction: column !important;
+
     justify-content: center !important;
     align-items: center !important;
 
-    padding: 24px 20px !important;
+    padding:
+            var(--dracula-page-padding-y)
+            var(--dracula-page-padding-x) !important;
 
     box-sizing: border-box !important;
 
     background:
             radial-gradient(
                     circle at 50% 38%,
-                    rgba(189, 147, 249, 0.10) 0%,
+                    var(--dracula-page-glow) 0%,
                     rgba(189, 147, 249, 0.035) 25%,
                     transparent 52%
             ),
-            #171824 !important;
+            var(--dracula-page-bg) !important;
 }
 
 
 /* =========================================================
-   REMOVE DEFAULT JENKINS BRANDING
+   REMOVE JENKINS BRANDING
    ========================================================= */
 
 .app-sign-in-register__branding,
@@ -76,7 +229,7 @@ body {
     flex-direction: column !important;
 
     width: 100% !important;
-    max-width: 305px !important;
+    max-width: var(--dracula-content-width) !important;
 
     min-width: 0 !important;
     min-height: 0 !important;
@@ -87,14 +240,15 @@ body {
     margin: 0 !important;
     padding: 0 !important;
 
-    background: transparent !important;
-    color: #f8f8f2 !important;
-
     box-sizing: border-box !important;
+
+    background: transparent !important;
+    color: var(--dracula-foreground) !important;
 }
 
+
 /* =========================================================
-   DRACULA LOGO — LARGE
+   DRACULA LOGO
    ========================================================= */
 
 .app-sign-in-register__content::before {
@@ -104,16 +258,13 @@ body {
 
     width: 100% !important;
 
-    /*
-     * Large visual logo while keeping the layout controlled.
-     */
-    height: 250px !important;
-    flex: 0 0 250px !important;
+    height: var(--dracula-logo-box-height) !important;
+    flex: 0 0 var(--dracula-logo-box-height) !important;
 
-    /*
-     * Keep logo close to title.
-     */
-    margin: 0 auto 6px auto !important;
+    margin:
+            0 auto
+            var(--dracula-logo-bottom-gap)
+            auto !important;
 
     background-image:
             url("../themes/dracula/dracula-logo.svg") !important;
@@ -121,19 +272,17 @@ body {
     background-repeat: no-repeat !important;
     background-position: center bottom !important;
 
-    /*
-     * ~4x visual increase from the original small mascot.
-     */
-    background-size: 300px auto !important;
+    background-size:
+            var(--dracula-logo-size) auto !important;
+
+    transform:
+            translateY(var(--dracula-logo-offset-y)) !important;
 
     filter:
             drop-shadow(0 12px 24px rgba(0, 0, 0, 0.42))
             drop-shadow(0 0 26px rgba(189, 147, 249, 0.18));
 }
 
-.app-sign-in-register__content::before {
-    transform: translateY(60px) !important;
-}
 
 /* =========================================================
    TITLE
@@ -142,21 +291,21 @@ body {
 .app-sign-in-register__content h1 {
     position: relative !important;
 
-    /*
-     * 28px = title/separator -> form spacing
-     */
-    margin: 0 0 28px 0 !important;
+    margin:
+            0 0
+            var(--dracula-title-form-gap)
+            0 !important;
 
-    /*
-     * Controls title -> separator distance.
-     */
-    padding: 0 0 18px 0 !important;
+    padding:
+            0 0
+            var(--dracula-title-separator-gap)
+            0 !important;
 
     text-align: center !important;
 
-    color: #f8f8f2 !important;
+    color: var(--dracula-foreground) !important;
 
-    font-size: 26px !important;
+    font-size: var(--dracula-title-size) !important;
     line-height: 1.15 !important;
     font-weight: 700 !important;
 
@@ -180,7 +329,7 @@ body {
 
     width: 100% !important;
 
-    color: #bd93f9 !important;
+    color: var(--dracula-purple) !important;
 
     font-size: 9px !important;
     line-height: 10px !important;
@@ -206,16 +355,14 @@ body {
             )
             center / 100% 1px no-repeat !important;
 }
+
+
 /* =========================================================
-   FINAL COMPACT FORM CONTROLS — CENTERED
+   FORM
    ========================================================= */
 
-/*
- * Form itself stays full width of content.
- */
 .app-sign-in-register__content form {
     width: 100% !important;
-    max-width: 100% !important;
 
     margin: 0 !important;
     padding: 0 !important;
@@ -224,104 +371,83 @@ body {
 }
 
 
-/*
- * Center Jenkins field wrappers.
- */
-.app-sign-in-register__content form > div {
-    width: 100% !important;
-    max-width: 100% !important;
+/* =========================================================
+   LABELS
+   ========================================================= */
 
-    margin-left: auto !important;
-    margin-right: auto !important;
-
-    box-sizing: border-box !important;
-}
-
-
-/*
- * Inputs + Sign In button.
- *
- * Change 260px if you want them wider/narrower.
- */
-.app-sign-in-register__content input[type="text"],
-.app-sign-in-register__content input[type="password"],
-.app-sign-in-register__content
-button.jenkins-button.jenkins-button--primary[type="submit"] {
-
-    width: 260px !important;
-    max-width: 260px !important;
-    min-width: 0 !important;
-
-    margin-left: auto !important;
-    margin-right: auto !important;
-
-    box-sizing: border-box !important;
-}
-
-
-/*
- * Labels align with the LEFT EDGE of the centered controls.
- */
 .app-sign-in-register__content label {
     display: block !important;
 
-    width: 260px !important;
-    max-width: 260px !important;
+    /*
+     * Label block is centred but its text remains left
+     * aligned with the input.
+     */
+    width: var(--dracula-control-width) !important;
+    max-width: var(--dracula-control-width) !important;
 
-    /* Center the label BLOCK */
     margin-left: auto !important;
     margin-right: auto !important;
-
-    /* Label -> input gap */
-    margin-bottom: 7px !important;
+    margin-bottom:
+            var(--dracula-label-input-gap) !important;
 
     padding: 0 !important;
 
-    /* Text itself stays LEFT aligned */
     text-align: left !important;
 
-    box-sizing: border-box !important;
+    color: var(--dracula-foreground) !important;
 
-    color: #f8f8f2 !important;
-
-    font-size: 12px !important;
+    font-size: var(--dracula-label-size) !important;
     line-height: 1.2 !important;
     font-weight: 500 !important;
+
+    box-sizing: border-box !important;
 }
+
+
 /* =========================================================
-   INPUTS — DRACULA GLASS
+   INPUTS
    ========================================================= */
 
 .app-sign-in-register__content input[type="text"],
 .app-sign-in-register__content input[type="password"] {
     display: block !important;
 
-    width: 260px !important;
-    max-width: 260px !important;
+    width: var(--dracula-control-width) !important;
+    max-width: var(--dracula-control-width) !important;
     min-width: 0 !important;
 
-    height: 41px !important;
+    height: var(--dracula-input-height) !important;
 
-    /* CENTER INPUT */
     margin-left: auto !important;
     margin-right: auto !important;
-    margin-bottom: 19px !important;
+    margin-bottom: var(--dracula-field-gap) !important;
 
-    /* Extra left space for icon */
-    padding: 0 42px !important;
+    padding:
+            0
+            14px
+            0
+            var(--dracula-input-padding-left) !important;
 
     box-sizing: border-box !important;
 
-    background-color: rgba(34, 35, 52, 0.88) !important;
+    background-color: var(--dracula-input-bg) !important;
 
     background-repeat: no-repeat !important;
-    background-position: 14px center !important;
-    background-size: 17px 17px !important;
+    background-position:
+            var(--dracula-icon-left) center !important;
 
-    color: #f8f8f2 !important;
+    background-size:
+            var(--dracula-icon-size)
+            var(--dracula-icon-size) !important;
 
-    border: 1px solid rgba(189, 147, 249, 0.25) !important;
-    border-radius: 6px !important;
+    color: var(--dracula-input-text) !important;
+
+    border:
+            1px solid
+            var(--dracula-input-border) !important;
+
+    border-radius:
+            var(--dracula-input-radius) !important;
 
     font-size: 13px !important;
 
@@ -338,6 +464,7 @@ button.jenkins-button.jenkins-button--primary[type="submit"] {
             background-color 150ms ease !important;
 }
 
+
 /* =========================================================
    USER ICON
    ========================================================= */
@@ -349,7 +476,7 @@ button.jenkins-button.jenkins-button--primary[type="submit"] {
 
 
 /* =========================================================
-   PASSWORD LOCK ICON
+   PASSWORD ICON
    ========================================================= */
 
 .app-sign-in-register__content input[type="password"] {
@@ -359,34 +486,32 @@ button.jenkins-button.jenkins-button--primary[type="submit"] {
 
 
 /* =========================================================
-   PLACEHOLDERS
+   PLACEHOLDER
    ========================================================= */
 
 .app-sign-in-register__content input::placeholder {
-    color: #9693a8 !important;
+    color: var(--dracula-placeholder) !important;
     opacity: 1 !important;
 }
 
 
 /* =========================================================
-   HOVER
+   INPUT STATES
    ========================================================= */
 
 .app-sign-in-register__content input[type="text"]:hover,
 .app-sign-in-register__content input[type="password"]:hover {
-    border-color: rgba(189, 147, 249, 0.48) !important;
+    border-color:
+            var(--dracula-input-border-hover) !important;
 }
-
-
-/* =========================================================
-   FOCUS
-   ========================================================= */
 
 .app-sign-in-register__content input[type="text"]:focus,
 .app-sign-in-register__content input[type="password"]:focus {
-    background-color: rgba(40, 42, 54, 0.96) !important;
+    background-color:
+            rgba(40, 42, 54, 0.96) !important;
 
-    border-color: #bd93f9 !important;
+    border-color:
+            var(--dracula-input-border-focus) !important;
 
     box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.035),
@@ -394,59 +519,65 @@ button.jenkins-button.jenkins-button--primary[type="submit"] {
             0 0 14px rgba(189, 147, 249, 0.08) !important;
 }
 
+
 /* =========================================================
-   SIGN IN BUTTON — CENTERED + GLASS
+   SIGN IN BUTTON
    ========================================================= */
 
 .app-sign-in-register__content
 button.jenkins-button.jenkins-button--primary[type="submit"] {
 
-    /* Override Jenkins button variables */
-    --button-background: #8b2bd1 !important;
-    --button-background--hover: #9638d8 !important;
-    --button-background--active: #7823b8 !important;
+    /*
+     * Override Jenkins native button variables.
+     */
+    --button-background:
+            var(--dracula-button-bg) !important;
+
+    --button-background--hover:
+            var(--dracula-button-hover) !important;
+
+    --button-background--active:
+            var(--dracula-button-active) !important;
 
     display: block !important;
 
-    /*
-     * SAME WIDTH AS INPUTS
-     */
-    width: 260px !important;
-    max-width: 260px !important;
-    min-width: 0 !important;
+    width: var(--dracula-control-width) !important;
+    max-width: var(--dracula-control-width) !important;
 
-    height: 43px !important;
+    height: var(--dracula-button-height) !important;
 
     /*
-     * CENTER BUTTON
+     * Auto margins centre the button.
      */
-    margin-left: auto !important;
-    margin-right: auto !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin:
+            0 auto !important;
 
     padding: 0 !important;
 
     box-sizing: border-box !important;
 
-
-    /* Glass surface */
+    /*
+     * Very subtle vertical glass highlight.
+     */
     background:
             linear-gradient(
                     to bottom,
                     rgba(255, 255, 255, 0.025) 0%,
                     rgba(255, 255, 255, 0.012) 35%,
-                    rgba(255, 255, 255, 0.000) 65%,
+                    transparent 65%,
                     rgba(0, 0, 0, 0.035) 100%
             ),
-            #8b2bd1 !important;
+            var(--dracula-button-bg) !important;
 
-    color: #ffffff !important;
+    color:
+            var(--dracula-button-text) !important;
 
     border:
-            1px solid rgba(189, 147, 249, 0.48) !important;
+            1px solid
+            var(--dracula-button-border) !important;
 
-    border-radius: 7px !important;
+    border-radius:
+            var(--dracula-button-radius) !important;
 
     font-size: 15px !important;
     font-weight: 600 !important;
@@ -465,8 +596,9 @@ button.jenkins-button.jenkins-button--primary[type="submit"] {
             transform 100ms ease !important;
 }
 
+
 /* =========================================================
-   HOVER
+   BUTTON — HOVER
    ========================================================= */
 
 .app-sign-in-register__content
@@ -477,28 +609,24 @@ button.jenkins-button.jenkins-button--primary[type="submit"]:hover {
                     to bottom,
                     rgba(255, 255, 255, 0.04) 0%,
                     rgba(255, 255, 255, 0.018) 35%,
-                    rgba(255, 255, 255, 0.000) 65%,
+                    transparent 65%,
                     rgba(0, 0, 0, 0.025) 100%
             ),
-            #9638d8 !important;
-
+            var(--dracula-button-hover) !important;
 
     border-color:
-            rgba(189, 147, 249, 0.70) !important;
-
+            var(--dracula-button-border-hover) !important;
 
     box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.10),
             inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-
             0 0 0 1px rgba(189, 147, 249, 0.06),
-
             0 0 14px rgba(189, 147, 249, 0.14) !important;
 }
 
 
 /* =========================================================
-   ACTIVE
+   BUTTON — ACTIVE
    ========================================================= */
 
 .app-sign-in-register__content
@@ -506,49 +634,23 @@ button.jenkins-button.jenkins-button--primary[type="submit"]:active {
 
     transform: translateY(1px) !important;
 
-
     background:
             linear-gradient(
                     to bottom,
-                    rgba(0, 0, 0, 0.05) 0%,
+                    rgba(0, 0, 0, 0.05),
                     rgba(0, 0, 0, 0.015) 50%,
-                    rgba(255, 255, 255, 0.015) 100%
+                    rgba(255, 255, 255, 0.015)
             ),
-            #7823b8 !important;
-
-
-    border-color:
-            rgba(189, 147, 249, 0.55) !important;
-
+            var(--dracula-button-active) !important;
 
     box-shadow:
             inset 0 2px 4px rgba(0, 0, 0, 0.18),
-
             0 0 8px rgba(189, 147, 249, 0.08) !important;
 }
 
 
 /* =========================================================
-   KEYBOARD FOCUS
-   ========================================================= */
-
-.app-sign-in-register__content
-button.jenkins-button.jenkins-button--primary[type="submit"]:focus-visible {
-
-    outline: none !important;
-
-    border-color: #bd93f9 !important;
-
-    box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.08),
-
-            0 0 0 1px rgba(189, 147, 249, 0.20),
-
-            0 0 16px rgba(189, 147, 249, 0.12) !important;
-}
-
-/* =========================================================
-   KEYBOARD FOCUS
+   BUTTON — KEYBOARD FOCUS
    ========================================================= */
 
 .app-sign-in-register__content
@@ -557,23 +659,23 @@ button.jenkins-button.jenkins-button--primary[type="submit"]:focus-visible {
     outline: none !important;
 
     box-shadow:
-            0 0 0 2px #171824,
-            0 0 0 4px #bd5cff,
-            0 0 20px rgba(189, 92, 255, 0.30) !important;
+            0 0 0 2px var(--dracula-page-bg),
+            0 0 0 4px var(--dracula-purple),
+            0 0 20px rgba(189, 147, 249, 0.30) !important;
 }
+
 
 /* =========================================================
    LINKS
    ========================================================= */
 
 .app-sign-in-register__content a {
-    color: #bd93f9 !important;
-
+    color: var(--dracula-purple) !important;
     text-decoration: none !important;
 }
 
 .app-sign-in-register__content a:hover {
-    color: #ff79c6 !important;
+    color: var(--dracula-pink) !important;
 }
 
 
@@ -582,20 +684,18 @@ button.jenkins-button.jenkins-button--primary[type="submit"]:focus-visible {
    ========================================================= */
 
 .app-sign-in-register__content input[type="checkbox"] {
-    accent-color: #bd93f9 !important;
+    accent-color: var(--dracula-purple) !important;
 }
 
 
-
 /* =========================================================
-   ERROR
+   ERRORS
    ========================================================= */
 
 .app-sign-in-register__content .error,
 .app-sign-in-register__content .jenkins-error {
-    color: #ff5555 !important;
+    color: var(--dracula-red) !important;
 }
-
 
 
 /* =========================================================
@@ -605,16 +705,12 @@ button.jenkins-button.jenkins-button--primary[type="submit"]:focus-visible {
 @media (max-width: 700px) {
 
     .app-sign-in-register {
-        justify-content: center !important;
-
         padding: 18px 20px !important;
     }
 
-
     .app-sign-in-register__content {
-        max-width: 305px !important;
+        max-width: var(--dracula-content-width) !important;
     }
-
 
     .app-sign-in-register__content::before {
         height: 220px !important;
