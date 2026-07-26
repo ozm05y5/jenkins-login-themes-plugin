@@ -17,9 +17,16 @@
          ================================================== -->
 
     <j:if test="${it.draculaTheme}">
+
+        <!-- Dracula CSS -->
         <link rel="stylesheet"
               type="text/css"
               href="${rootURL}/plugin/login-themes/themes/dracula/dracula.css"/>
+
+        <!-- Dracula JS -->
+        <script type="text/javascript"
+                src="${rootURL}/plugin/login-themes/themes/dracula/dracula.js"></script>
+
     </j:if>
 
 
