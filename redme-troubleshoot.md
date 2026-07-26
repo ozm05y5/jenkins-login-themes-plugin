@@ -359,3 +359,5 @@ http://localhost:8080/jenkins/
 ```
 
 The next development milestone is implementing the **login-page extension mechanism** and establishing the theme architecture.
+
+**for /f "tokens=5" %a in ('netstat -ano ^| findstr ":8080" ^| findstr "LISTENING"') do taskkill /F /PID %a**
