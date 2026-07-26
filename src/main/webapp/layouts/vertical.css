@@ -134,7 +134,7 @@
 
 
 /* =========================================================
-   PAGE
+   PAGE (Includes Smooth Font Antialiasing)
    ========================================================= */
 
 html,
@@ -145,6 +145,11 @@ body {
     margin: 0 !important;
     padding: 0 !important;
     background: var(--dracula-page-bg) !important;
+
+    /* Font Smoothing / Antialiasing for crisp text */
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
 
     /* Strict scrollbar removal */
     overflow: hidden !important;
@@ -188,6 +193,7 @@ body {
 .app-sign-in-register__branding__starburst {
     display: none !important;
 }
+
 /* =========================================================
    CONTENT
    ========================================================= */
@@ -236,8 +242,13 @@ body {
 }
 
 /* =========================================================
-   V-SHAPE COLLAR GLOW (Dedicated background layer)
+   V-SHAPE COLLAR GLOW (Dedicated background layer with breathing animation)
    ========================================================= */
+
+@keyframes draculaPulse {
+    0%, 100% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.04); }
+}
 
 .app-sign-in-register__content::after {
     content: "";
@@ -259,6 +270,9 @@ body {
     /* -1 pushes it strictly behind the logo */
     z-index: -1 !important;
     pointer-events: none !important;
+
+    /* Subtle pulsing animation */
+    animation: draculaPulse 3s ease-in-out infinite !important;
 }
 
 /* =========================================================
