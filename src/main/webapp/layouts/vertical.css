@@ -2,81 +2,122 @@
  * Jenkins Login Themes
  * Dracula - Vertical Layout
  *
- * Compact centered Dracula login.
+ * =========================================================
+ * QUICK CUSTOMISATION (CONTROL PANEL)
+ * =========================================================
  */
 
 :root {
 
     /* -----------------------------------------------------
-       PAGE
+       1. PAGE & BACKGROUND
        ----------------------------------------------------- */
     --dracula-page-bg: #171824;
     --dracula-page-glow: rgba(189, 147, 249, 0.08);
 
     /* -----------------------------------------------------
-       LAYOUT
+       2. MAIN LAYOUT
        ----------------------------------------------------- */
     --dracula-content-width: 305px;
-    --dracula-control-width: 400px;
+    --dracula-control-width: 100%; /* Spans 100% of the content width */
     --dracula-page-padding-y: 24px;
     --dracula-page-padding-x: 20px;
 
     /* -----------------------------------------------------
-       LOGO
+       3. LOGO
        ----------------------------------------------------- */
     --dracula-logo-box-height: 250px;
     --dracula-logo-size: 380px;
     --dracula-logo-offset-y: 50px;
     --dracula-logo-bottom-gap: 6px;
+    --dracula-logo-shadow: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 20px rgba(189, 147, 249, 0.12));
 
     /* -----------------------------------------------------
-       TITLE
+       4. TYPOGRAPHY (FONTS & WEIGHTS)
        ----------------------------------------------------- */
+    --dracula-title-font: Georgia, 'Times New Roman', Times, serif;
     --dracula-title-size: 32px;
+    --dracula-title-weight: 600;
+
+    --dracula-label-size: 14px;
+    --dracula-label-weight: 400;
+    --dracula-label-color: rgba(248, 248, 242, 0.95);
+
+    --dracula-button-size: 16px;
+    --dracula-button-weight: 500;
+
+    /* -----------------------------------------------------
+       5. GAPS & SPACING
+       ----------------------------------------------------- */
     --dracula-title-form-gap: 32px;
     --dracula-title-separator-gap: 24px;
-
-    /* -----------------------------------------------------
-       LABELS
-       ----------------------------------------------------- */
-    --dracula-label-size: 14px;
     --dracula-label-input-gap: 8px;
+    --dracula-field-gap: 22px;
 
     /* -----------------------------------------------------
-       INPUTS
+       6. SEPARATOR (BAT)
+       ----------------------------------------------------- */
+    --dracula-separator-height: 30px;
+    --dracula-separator-offset-bottom: -5px;
+    --dracula-separator-line-color-inner: rgba(189, 147, 249, 0.2);
+    --dracula-separator-line-color-outer: rgba(189, 147, 249, 0.05);
+
+    /* -----------------------------------------------------
+       7. INPUT FIELDS
        ----------------------------------------------------- */
     --dracula-input-height: 48px;
-    --dracula-field-gap: 22px;
     --dracula-input-radius: 8px;
+
     --dracula-input-bg: rgba(34, 35, 52, 0.95);
+    --dracula-input-bg-focus: rgba(34, 35, 52, 1);
+
     --dracula-input-border: rgba(189, 147, 249, 0.2);
     --dracula-input-border-hover: rgba(189, 147, 249, 0.4);
     --dracula-input-border-focus: #bd93f9;
+
     --dracula-input-text: #f8f8f2;
     --dracula-placeholder: #7c7a8f;
+
     --dracula-icon-size: 18px;
     --dracula-icon-left: 14px;
     --dracula-input-padding-left: 42px;
 
+    /* Input Glass & Shadows */
+    --dracula-input-glass: linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 30%, rgba(0, 0, 0, 0.08) 100%);
+    --dracula-input-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --dracula-input-shadow-focus: 0 0 0 1px rgba(189, 147, 249, 0.2), 0 0 12px rgba(189, 147, 249, 0.1);
+
     /* -----------------------------------------------------
-       BUTTON
+       8. BUTTON
        ----------------------------------------------------- */
     --dracula-button-height: 48px;
     --dracula-button-radius: 8px;
+
     --dracula-button-bg: #8b2bd1;
     --dracula-button-hover: #9b39e3;
     --dracula-button-active: #7a22b9;
-    --dracula-button-text: #ffffff;
+
+    --dracula-button-text-color: #ffffff;
     --dracula-button-border: rgba(0, 0, 0, 0.15);
 
+    /* Button Glass & Shadows */
+    --dracula-button-glass: linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.1) 100%);
+    --dracula-button-glass-hover: linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.05) 100%);
+    --dracula-button-glass-active: linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%);
+
+    --dracula-button-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.2);
+    --dracula-button-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.25);
+    --dracula-button-shadow-active: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.15);
+
     /* -----------------------------------------------------
-       DRACULA COLOURS
+       9. BASE COLOURS
        ----------------------------------------------------- */
     --dracula-foreground: #f8f8f2;
     --dracula-purple: #bd93f9;
     --dracula-pink: #ff79c6;
     --dracula-red: #ff5555;
 }
+
 
 /* =========================================================
    PAGE
@@ -165,7 +206,7 @@ body {
     background-position: center bottom !important;
     background-size: var(--dracula-logo-size) auto !important;
     transform: translateY(var(--dracula-logo-offset-y)) !important;
-    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 20px rgba(189, 147, 249, 0.12));
+    filter: var(--dracula-logo-shadow) !important;
 }
 
 /* =========================================================
@@ -178,10 +219,10 @@ body {
     padding: 0 0 var(--dracula-title-separator-gap) 0 !important;
     text-align: center !important;
     color: var(--dracula-foreground) !important;
-    font-family: Georgia, 'Times New Roman', Times, serif !important;
+    font-family: var(--dracula-title-font) !important;
     font-size: var(--dracula-title-size) !important;
     line-height: 1.15 !important;
-    font-weight: 600 !important;
+    font-weight: var(--dracula-title-weight) !important;
     letter-spacing: 0.2px !important;
 }
 
@@ -193,13 +234,13 @@ body {
     content: "";
     position: absolute !important;
     left: 50% !important;
-    bottom: -5px !important;
+    bottom: var(--dracula-separator-offset-bottom) !important;
     transform: translateX(-50%) !important;
     width: 100% !important;
-    height: 30px !important;
+    height: var(--dracula-separator-height) !important;
     background:
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23bd93f9' d='M362.005 149.115s-7 55.77-79 83.36v-24.69c-2.76-1-4.63 7.88-7.26 9.15h-39.49c-2.63-1.27-4.5-10.11-7.26-9.15v24.69c-72-27.59-79-83.36-79-83.36-60.71 67.68-121.41 80-121.41 80 102.53-16.11 101.36 44.89 101.36 44.89 69.71-11.91 65.64 36.31 65.64 36.31 60.63-6.9 60.41 52.57 60.41 52.57s-.22-59.47 60.41-52.57c0 0-4.07-48.22 65.64-36.31 0 0-1.16-61 101.37-44.88.02.01-60.69-12.33-121.41-80.01z'/%3E%3C/svg%3E") center / auto 100% no-repeat,
-            linear-gradient(to right, transparent 0%, rgba(189, 147, 249, 0.05) 15%, rgba(189, 147, 249, 0.2) 42%, transparent 42%, transparent 58%, rgba(189, 147, 249, 0.2) 58%, rgba(189, 147, 249, 0.05) 85%, transparent 100%) center / 100% 1px no-repeat !important;
+            linear-gradient(to right, transparent 0%, var(--dracula-separator-line-color-outer) 15%, var(--dracula-separator-line-color-inner) 42%, transparent 42%, transparent 58%, var(--dracula-separator-line-color-inner) 58%, var(--dracula-separator-line-color-outer) 85%, transparent 100%) center / 100% 1px no-repeat !important;
 }
 
 /* =========================================================
@@ -227,12 +268,10 @@ body {
     padding: 0 !important;
     text-align: left !important;
 
-    color: rgba(248, 248, 242, 0.95) !important; /* Slightly softened white */
+    color: var(--dracula-label-color) !important;
     font-size: var(--dracula-label-size) !important;
+    font-weight: var(--dracula-label-weight) !important;
     line-height: 1.2 !important;
-
-    /* Reduced font-weight to match target */
-    font-weight: 400 !important;
     box-sizing: border-box !important;
 }
 
@@ -253,15 +292,7 @@ body {
     padding: 0 14px 0 var(--dracula-input-padding-left) !important;
     box-sizing: border-box !important;
 
-    /* Very subtle gradient - removed the harsh black shadow */
-    background:
-            linear-gradient(
-                    to bottom,
-                    rgba(255, 255, 255, 0.04) 0%,
-                    rgba(255, 255, 255, 0) 30%,
-                    rgba(0, 0, 0, 0.08) 100%
-            ),
-            var(--dracula-input-bg) !important;
+    background: var(--dracula-input-glass), var(--dracula-input-bg) !important;
     background-repeat: no-repeat !important;
 
     color: var(--dracula-input-text) !important;
@@ -270,9 +301,7 @@ body {
     font-size: 14px !important;
     outline: none !important;
 
-    /* Removed heavy inset borders for a flatter target look */
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
-
+    box-shadow: var(--dracula-input-shadow) !important;
     transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease !important;
 }
 
@@ -283,7 +312,7 @@ body {
 .app-sign-in-register__content input[name="j_username"] {
     background-image:
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23bd5cff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"),
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 30%, rgba(0, 0, 0, 0.08) 100%) !important;
+            var(--dracula-input-glass) !important;
     background-position: var(--dracula-icon-left) center, 0 0 !important;
     background-size: var(--dracula-icon-size) var(--dracula-icon-size), 100% 100% !important;
 }
@@ -295,7 +324,7 @@ body {
 .app-sign-in-register__content input[name="j_password"] {
     background-image:
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23bd5cff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"),
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 30%, rgba(0, 0, 0, 0.08) 100%) !important;
+            var(--dracula-input-glass) !important;
     background-position: var(--dracula-icon-left) center, 0 0 !important;
     background-size: var(--dracula-icon-size) var(--dracula-icon-size), 100% 100% !important;
     padding-right: 42px !important;
@@ -358,9 +387,9 @@ body {
 
 .app-sign-in-register__content input[name="j_username"]:focus,
 .app-sign-in-register__content input[name="j_password"]:focus {
-    background-color: rgba(34, 35, 52, 1) !important;
+    background-color: var(--dracula-input-bg-focus) !important;
     border-color: var(--dracula-input-border-focus) !important;
-    box-shadow: 0 0 0 1px rgba(189, 147, 249, 0.2), 0 0 12px rgba(189, 147, 249, 0.1) !important;
+    box-shadow: var(--dracula-input-shadow-focus) !important;
 }
 
 /* =========================================================
@@ -368,10 +397,9 @@ body {
    ========================================================= */
 
 .app-sign-in-register__content button {
-    /* Muted, elegant gradients instead of harsh black shading */
-    --button-background: linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.1) 100%), var(--dracula-button-bg) !important;
-    --button-background--hover: linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.05) 100%), var(--dracula-button-hover) !important;
-    --button-background--active: linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%), var(--dracula-button-active) !important;
+    --button-background: var(--dracula-button-glass), var(--dracula-button-bg) !important;
+    --button-background--hover: var(--dracula-button-glass-hover), var(--dracula-button-hover) !important;
+    --button-background--active: var(--dracula-button-glass-active), var(--dracula-button-active) !important;
 
     display: block !important;
     width: var(--dracula-control-width) !important;
@@ -383,18 +411,16 @@ body {
 
     background: var(--button-background) !important;
 
-    color: var(--dracula-button-text) !important;
+    color: var(--dracula-button-text-color) !important;
     border: 1px solid var(--dracula-button-border) !important;
     border-radius: var(--dracula-button-radius) !important;
 
-    /* Lighter font weight to match target */
-    font-size: 16px !important;
-    font-weight: 500 !important;
+    font-size: var(--dracula-button-size) !important;
+    font-weight: var(--dracula-button-weight) !important;
     letter-spacing: 0.5px !important;
     cursor: pointer !important;
 
-    /* Just a crisp top highlight and soft drop shadow */
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+    box-shadow: var(--dracula-button-shadow) !important;
 
     transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 100ms ease !important;
 }
@@ -405,7 +431,7 @@ body {
 
 .app-sign-in-register__content button:hover {
     background: var(--button-background--hover) !important;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+    box-shadow: var(--dracula-button-shadow-hover) !important;
 }
 
 /* =========================================================
@@ -415,7 +441,7 @@ body {
 .app-sign-in-register__content button:active {
     transform: translateY(1px) !important;
     background: var(--button-background--active) !important;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+    box-shadow: var(--dracula-button-shadow-active) !important;
 }
 
 /* =========================================================
