@@ -206,14 +206,16 @@ body {
             )
             center / 100% 1px no-repeat !important;
 }
-
-
 /* =========================================================
-   FORM
+   FINAL COMPACT FORM CONTROLS — CENTERED
    ========================================================= */
 
+/*
+ * Form itself stays full width of content.
+ */
 .app-sign-in-register__content form {
     width: 100% !important;
+    max-width: 100% !important;
 
     margin: 0 !important;
     padding: 0 !important;
@@ -222,15 +224,63 @@ body {
 }
 
 
-/* =========================================================
-   LABELS
-   ========================================================= */
+/*
+ * Center Jenkins field wrappers.
+ */
+.app-sign-in-register__content form > div {
+    width: 100% !important;
+    max-width: 100% !important;
 
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/*
+ * Inputs + Sign In button.
+ *
+ * Change 260px if you want them wider/narrower.
+ */
+.app-sign-in-register__content input[type="text"],
+.app-sign-in-register__content input[type="password"],
+.app-sign-in-register__content
+button.jenkins-button.jenkins-button--primary[type="submit"] {
+
+    width: 260px !important;
+    max-width: 260px !important;
+    min-width: 0 !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/*
+ * Labels align with the LEFT EDGE of the centered controls.
+ */
 .app-sign-in-register__content label {
     display: block !important;
 
-    margin: 0 0 7px 0 !important;
+    width: 260px !important;
+    max-width: 260px !important;
+
+    /* Center the label BLOCK */
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    /* Label -> input gap */
+    margin-bottom: 7px !important;
+
     padding: 0 !important;
+
+    /* Text itself stays LEFT aligned */
+    text-align: left !important;
+
+    box-sizing: border-box !important;
 
     color: #f8f8f2 !important;
 
@@ -246,10 +296,16 @@ body {
 .app-sign-in-register__content input[type="password"] {
     display: block !important;
 
-    width: 100% !important;
+    width: 260px !important;
+    max-width: 260px !important;
+    min-width: 0 !important;
+
     height: 41px !important;
 
-    margin: 0 0 19px 0 !important;
+    /* CENTER INPUT */
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 19px !important;
 
     /* Extra left space for icon */
     padding: 0 42px !important;
@@ -281,7 +337,6 @@ body {
             box-shadow 150ms ease,
             background-color 150ms ease !important;
 }
-
 
 /* =========================================================
    USER ICON
@@ -340,7 +395,7 @@ body {
 }
 
 /* =========================================================
-   SIGN IN BUTTON — SAME GLASS STYLE AS INPUTS
+   SIGN IN BUTTON — CENTERED + GLASS
    ========================================================= */
 
 .app-sign-in-register__content
@@ -353,20 +408,29 @@ button.jenkins-button.jenkins-button--primary[type="submit"] {
 
     display: block !important;
 
-    width: 100% !important;
+    /*
+     * SAME WIDTH AS INPUTS
+     */
+    width: 260px !important;
+    max-width: 260px !important;
+    min-width: 0 !important;
+
     height: 43px !important;
 
-    margin: 0 !important;
+    /*
+     * CENTER BUTTON
+     */
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+
     padding: 0 !important;
 
     box-sizing: border-box !important;
 
 
-    /*
-     * SAME GLASS LAYER USED BY INPUTS
-     *
-     * Purple base underneath.
-     */
+    /* Glass surface */
     background:
             linear-gradient(
                     to bottom,
@@ -377,34 +441,22 @@ button.jenkins-button.jenkins-button--primary[type="submit"] {
             ),
             #8b2bd1 !important;
 
-
     color: #ffffff !important;
 
-
-    /*
-     * Same thin purple border style as inputs,
-     * just slightly brighter.
-     */
     border:
             1px solid rgba(189, 147, 249, 0.48) !important;
 
     border-radius: 7px !important;
-
 
     font-size: 15px !important;
     font-weight: 600 !important;
 
     cursor: pointer !important;
 
-
-    /*
-     * SAME DEPTH MODEL AS INPUTS
-     */
     box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.08),
             inset 0 -1px 0 rgba(0, 0, 0, 0.14),
             0 0 10px rgba(189, 147, 249, 0.08) !important;
-
 
     transition:
             background 150ms ease,
@@ -412,7 +464,6 @@ button.jenkins-button.jenkins-button--primary[type="submit"] {
             box-shadow 150ms ease,
             transform 100ms ease !important;
 }
-
 
 /* =========================================================
    HOVER
