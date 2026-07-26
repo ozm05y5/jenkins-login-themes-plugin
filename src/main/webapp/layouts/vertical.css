@@ -41,7 +41,7 @@
 
     --dracula-label-size: 14px;
     --dracula-label-weight: 400;
-    --dracula-label-color: rgba(248, 248, 242, 0.95);
+    --dracula-label-color: rgb(213 213 212 / 0.95);
 
     --dracula-button-size: 16px;
     --dracula-button-weight: 500;
@@ -51,8 +51,8 @@
        ----------------------------------------------------- */
     --dracula-title-form-gap: 32px;
     --dracula-title-separator-gap: 24px;
-    --dracula-label-input-gap: 8px;
-    --dracula-field-gap: 22px;
+    --dracula-label-input-gap: 3px;
+    --dracula-field-gap: 10px;
 
     /* -----------------------------------------------------
        6. SEPARATOR (BAT)
@@ -131,10 +131,16 @@ body {
     margin: 0 !important;
     padding: 0 !important;
     background: var(--dracula-page-bg) !important;
+
+    /* Strict scrollbar removal */
+    overflow: hidden !important;
 }
 
-body {
-    overflow-x: hidden !important;
+/* Fallback: Allow scrolling only if the screen height is shorter than the login form */
+@media (max-height: 700px) {
+    html, body {
+        overflow-y: auto !important;
+    }
 }
 
 /* =========================================================
@@ -393,7 +399,7 @@ body {
 }
 
 /* =========================================================
-   SIGN IN BUTTON (SMOOTH, SUBTLE TARGET GRADIENT)
+   SIGN IN BUTTON
    ========================================================= */
 
 .app-sign-in-register__content button {
