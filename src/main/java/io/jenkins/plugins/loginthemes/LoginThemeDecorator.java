@@ -19,6 +19,10 @@ public class LoginThemeDecorator extends SimplePageDecorator {
      * Current options:
      * - default
      * - dracula
+     * - nord
+     * - catppuccin
+     * - gruvbox
+     * - corporate
      */
     private String theme = "default";
 
@@ -50,15 +54,45 @@ public class LoginThemeDecorator extends SimplePageDecorator {
         this.theme = theme;
     }
 
+
+    /* =====================================================
+       THEME CHECKS
+       ===================================================== */
+
     public boolean isDraculaTheme() {
         return "dracula".equals(theme);
     }
+
+    public boolean isNordTheme() {
+        return "nord".equals(theme);
+    }
+
+    public boolean isCatppuccinTheme() {
+        return "catppuccin".equals(theme);
+    }
+
+    public boolean isGruvboxTheme() {
+        return "gruvbox".equals(theme);
+    }
+
+    public boolean isCorporateTheme() {
+        return "corporate".equals(theme);
+    }
+
+
+    /* =====================================================
+       THEME DROPDOWN
+       ===================================================== */
 
     public ListBoxModel doFillThemeItems() {
         ListBoxModel items = new ListBoxModel();
 
         items.add("Default", "default");
         items.add("Dracula", "dracula");
+        items.add("Nord", "nord");
+        items.add("Catppuccin", "catppuccin");
+        items.add("Gruvbox", "gruvbox");
+        items.add("Corporate", "corporate");
 
         return items;
     }
@@ -77,6 +111,11 @@ public class LoginThemeDecorator extends SimplePageDecorator {
         this.layout = layout;
     }
 
+
+    /* =====================================================
+       LAYOUT CHECKS
+       ===================================================== */
+
     public boolean isHorizontalLayout() {
         return "horizontal".equals(layout);
     }
@@ -84,6 +123,11 @@ public class LoginThemeDecorator extends SimplePageDecorator {
     public boolean isVerticalLayout() {
         return "vertical".equals(layout);
     }
+
+
+    /* =====================================================
+       LAYOUT DROPDOWN
+       ===================================================== */
 
     public ListBoxModel doFillLayoutItems() {
         ListBoxModel items = new ListBoxModel();

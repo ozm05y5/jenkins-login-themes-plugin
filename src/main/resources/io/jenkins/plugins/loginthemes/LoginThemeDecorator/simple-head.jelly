@@ -13,43 +13,130 @@
 
 
     <!-- ==================================================
-         Theme
+         DRACULA
          ================================================== -->
 
     <j:if test="${it.draculaTheme}">
 
-        <!-- Dracula CSS -->
-        <link rel="stylesheet"
-              type="text/css"
-              href="${rootURL}/plugin/login-themes/themes/dracula/dracula.css"/>
-
-        <!-- Dracula JS -->
         <script type="text/javascript"
                 src="${rootURL}/plugin/login-themes/themes/dracula/dracula.js"></script>
 
-    </j:if>
-
-
-    <!-- ==================================================
-         Layout
-         ================================================== -->
-
-    <j:if test="${it.draculaTheme}">
-
         <j:choose>
-
             <j:when test="${it.verticalLayout}">
                 <link rel="stylesheet"
                       type="text/css"
-                      href="${rootURL}/plugin/login-themes/layouts/vertical.css"/>
+                      href="${rootURL}/plugin/login-themes/themes/dracula/vertical.css"/>
             </j:when>
 
             <j:otherwise>
                 <link rel="stylesheet"
                       type="text/css"
-                      href="${rootURL}/plugin/login-themes/layouts/horizontal.css"/>
+                      href="${rootURL}/plugin/login-themes/themes/dracula/horizontal.css"/>
             </j:otherwise>
+        </j:choose>
 
+    </j:if>
+
+
+    <!-- ==================================================
+         NORD
+         ================================================== -->
+
+    <j:if test="${it.nordTheme}">
+
+        <script type="text/javascript"
+                src="${rootURL}/plugin/login-themes/themes/nord/nord.js"></script>
+
+        <j:choose>
+            <j:when test="${it.verticalLayout}">
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/themes/nord/vertical.css"/>
+            </j:when>
+
+            <j:otherwise>
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/themes/nord/horizontal.css"/>
+            </j:otherwise>
+        </j:choose>
+
+    </j:if>
+
+
+    <!-- ==================================================
+         CATPPUCCIN
+         ================================================== -->
+
+    <j:if test="${it.catppuccinTheme}">
+
+        <script type="text/javascript"
+                src="${rootURL}/plugin/login-themes/themes/catppuccin/catppuccin.js"></script>
+
+        <j:choose>
+            <j:when test="${it.verticalLayout}">
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/themes/catppuccin/vertical.css"/>
+            </j:when>
+
+            <j:otherwise>
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/themes/catppuccin/horizontal.css"/>
+            </j:otherwise>
+        </j:choose>
+
+    </j:if>
+
+
+    <!-- ==================================================
+         GRUVBOX
+         ================================================== -->
+
+    <j:if test="${it.gruvboxTheme}">
+
+        <script type="text/javascript"
+                src="${rootURL}/plugin/login-themes/themes/gruvbox/gruvbox.js"></script>
+
+        <j:choose>
+            <j:when test="${it.verticalLayout}">
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/themes/gruvbox/vertical.css"/>
+            </j:when>
+
+            <j:otherwise>
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/themes/gruvbox/horizontal.css"/>
+            </j:otherwise>
+        </j:choose>
+
+    </j:if>
+
+
+    <!-- ==================================================
+         CORPORATE
+         ================================================== -->
+
+    <j:if test="${it.corporateTheme}">
+
+        <script type="text/javascript"
+                src="${rootURL}/plugin/login-themes/themes/corporate/corporate.js"></script>
+
+        <j:choose>
+            <j:when test="${it.verticalLayout}">
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/themes/corporate/vertical.css"/>
+            </j:when>
+
+            <j:otherwise>
+                <link rel="stylesheet"
+                      type="text/css"
+                      href="${rootURL}/plugin/login-themes/themes/corporate/horizontal.css"/>
+            </j:otherwise>
         </j:choose>
 
     </j:if>

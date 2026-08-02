@@ -232,7 +232,7 @@ body {
     flex: 0 0 var(--dracula-logo-box-height) !important;
     margin: 0 auto var(--dracula-logo-bottom-gap) auto !important;
 
-    background-image: url("../themes/dracula/dracula-logo.svg") !important;
+    background-image: url("catppuccin-logo.svg") !important;
     background-repeat: no-repeat !important;
     background-position: center bottom !important;
     background-size: var(--dracula-logo-size) auto !important;
